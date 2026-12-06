@@ -3,6 +3,7 @@ import { getSeoMeta } from "../../src/lib/seo-meta";
 import { getStaticSitemapAlternates } from "./sitemap-locales";
 import {
   DESTINATION_CONTENT_LAST_MODIFIED,
+  DMC_CONTENT_LAST_MODIFIED,
   getStaticBlogLastModified,
   PRIORITY_SEO_LAST_MODIFIED,
   QUOTE_CONTENT_LAST_MODIFIED,
@@ -36,11 +37,16 @@ describe("STATIC_SITEMAP_PAGES", () => {
   });
 
   it("marks the freshly optimized SEO pages with their real update date", () => {
-    const priorityPaths = ["/blog", "/dmc-morocco", "/mice-morocco"];
+    const priorityPaths = ["/blog", "/mice-morocco"];
 
     for (const path of priorityPaths) {
       expect(STATIC_SITEMAP_PAGES.find((page) => page.path === path)?.lastmod).toBe(PRIORITY_SEO_LAST_MODIFIED);
     }
+  });
+
+  it("dates /dmc-morocco from its latest content change, not the September refresh", () => {
+    expect(STATIC_SITEMAP_PAGES.find((page) => page.path === "/dmc-morocco")?.lastmod).toBe(DMC_CONTENT_LAST_MODIFIED);
+    expect(DMC_CONTENT_LAST_MODIFIED > PRIORITY_SEO_LAST_MODIFIED).toBe(true);
   });
 
   it("dates the group planning refresh without changing unrelated landing pages", () => {
@@ -114,6 +120,6 @@ describe("STATIC_SITEMAP_PAGES", () => {
     expect(getStaticBlogLastModified(slug)).toBe(getSeoMeta(`/blog/${slug}`).dateModified);
     expect(STATIC_SITEMAP_PAGES.find((page) => page.path === "/morocco-tours-for-travel-agencies")?.lastmod).toBe("2026-10-11");
     expect(getStaticBlogLastModified("how-to-choose-a-morocco-incoming-agency")).toBe(SITE_CONTENT_LAST_MODIFIED);
-    expect(STATIC_SITEMAP_PAGES.find((page) => page.path === "/dmc-morocco")?.lastmod).toBe(PRIORITY_SEO_LAST_MODIFIED);
+    expect(STATIC_SITEMAP_PAGES.find((page) => page.path === "/dmc-morocco")?.lastmod).toBe(DMC_CONTENT_LAST_MODIFIED);
   });
 });

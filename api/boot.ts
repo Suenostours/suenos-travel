@@ -46,6 +46,7 @@ import {
   frenchCommercialPages,
   type FrenchCommercialPageKey,
 } from "../src/lib/french-commercial-content";
+import { getEnglishLandingStructuredData } from "../src/lib/seo-landing-content";
 import {
   getStaticSitemapAlternates,
   getTourSitemapAlternates,
@@ -172,7 +173,7 @@ function getLandingStructuredData(pathname: string) {
     const key = FRENCH_LANDING_KEYS[basePath];
     return key ? buildFrenchCommercialSchemas(frenchCommercialPages[key]) : undefined;
   }
-  return undefined;
+  return getEnglishLandingStructuredData(basePath);
 }
 
 function injectSsrHtml(template: string, appHtml: string, ssrData: SsrData) {

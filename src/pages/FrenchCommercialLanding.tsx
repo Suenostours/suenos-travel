@@ -87,6 +87,13 @@ export default function FrenchCommercialLanding({ pageKey }: { pageKey: FrenchCo
                 </div>
               ))}
 
+              {pageKey === "toursForAgencies" && (
+                <Link to="/fr/quote?request=package" className="block rounded-2xl border border-gray-100 bg-white p-7 shadow-sm hover:border-[#A91D2D]/40 md:p-8">
+                  <h2 className="font-serif text-2xl font-bold text-[#1F2937]">Demander une proposition sans itinéraire prêt</h2>
+                  <p className="mt-2 text-sm text-[#4B5563]">Indiquez les dates, la durée ou le profil du groupe si vous les connaissez. Notre équipe vous propose un parcours adapté.</p>
+                </Link>
+              )}
+
               <div className="bg-white rounded-2xl p-7 md:p-8 border border-gray-100 shadow-sm">
                 <h2 className="font-serif text-2xl md:text-3xl font-bold text-[#1F2937]">{page.processTitle}</h2>
                 <div className="mt-6 grid sm:grid-cols-3 gap-4">

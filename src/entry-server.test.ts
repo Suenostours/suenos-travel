@@ -149,6 +149,18 @@ describe("incremental SSR", () => {
     expect(quote).toContain("Envoyer la demande");
     expect(quote).not.toContain("Request a Quote");
 
+    expect(quote).toMatch(/<input[^>]*checked=""[^>]*value="specific"/);
+    const suggestedQuote = renderApp("/fr/quote?request=package", {
+      pathname: "/fr/quote", locale: "fr", routeData: { kind: "none" },
+    });
+    expect(suggestedQuote).toMatch(/<input[^>]*checked=""[^>]*value="package"/);
+    expect(suggestedQuote).not.toMatch(/<textarea[^>]*required=""[^>]*id="quote-brief"/);
+    const frAgencyTours = renderApp("/fr/morocco-tours-for-travel-agencies", {
+      pathname: "/fr/morocco-tours-for-travel-agencies", locale: "fr", routeData: { kind: "none" },
+    });
+    expect(frAgencyTours).toContain('href="/fr/quote?request=package"');
+    expect(frAgencyTours).toContain('href="/fr/quote"');
+
     const selectedQuote = renderApp("/fr/quote?tour=imperial-cities-morocco", {
       pathname: "/fr/quote",
       locale: "fr",

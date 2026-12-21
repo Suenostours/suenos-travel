@@ -212,10 +212,9 @@ export const formsRouter = createRouter({
         specialRequests: storedBrief || undefined,
       });
       const reference = `MI-Q-${Number(result[0].insertId)}`;
-      console.info('[forms] submission stored: type="Quote Request"');
       const legacyPax = (input.adults ?? 0) + (input.children ?? 0);
       const totalPax = numberOfPax ?? (legacyPax || undefined);
-      await sendSubmissionNotification({
+      const notification = await sendSubmissionNotification({
         type: "Quote Request",
         replyTo: input.email,
         fields: [
@@ -240,7 +239,9 @@ export const formsRouter = createRouter({
           { label: "Request / Brief", value: input.specialRequests },
           { label: "Created At", value: new Date().toISOString() },
         ],
-      });
+      }).catch(() => ({ sent: false }));
+      const logStatus = notification.sent ? console.info : console.warn;
+      logStatus("[forms] quote notification", { reference, providerAccepted: notification.sent });
       return { success: true, reference };
     }),
 

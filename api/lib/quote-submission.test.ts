@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildQuoteRequestInput } from "../../src/lib/quote-request";
 
 const mocks = vi.hoisted(() => ({ values: vi.fn(), insert: vi.fn(), notify: vi.fn() }));
@@ -14,7 +14,11 @@ beforeEach(() => {
   mocks.insert.mockReturnValue({ values: mocks.values });
   mocks.values.mockResolvedValue([{ insertId: 321 }]);
   mocks.notify.mockResolvedValue({ sent: true });
+  vi.spyOn(console, "info").mockImplementation(() => undefined);
+  vi.spyOn(console, "warn").mockImplementation(() => undefined);
 });
+
+afterEach(() => vi.restoreAllMocks());
 
 describe("guided quote submission (mock database and email only)", () => {
   it("stores the complete package request and sends the same fields with a persisted reference", async () => {
@@ -23,6 +27,7 @@ describe("guided quote submission (mock database and email only)", () => {
     }, { requestKind: "package", market: "France", clientProfile: "Families", helpMeChoose: true, services: ["transport"], activities: ["cooking"] });
     const result = await caller().createQuote(input);
     expect(result).toEqual({ success: true, reference: "MI-Q-321" });
+    expect(console.info).toHaveBeenCalledExactlyOnceWith("[forms] quote notification", { reference: "MI-Q-321", providerAccepted: true });
     const stored = mocks.values.mock.calls[0][0];
     expect(stored.travelType).toBe("Morocco package proposal");
     expect(stored.specialRequests).toContain("Cooking classes");
@@ -42,6 +47,14 @@ describe("guided quote submission (mock database and email only)", () => {
     mocks.notify.mockResolvedValue({ sent: false, reason: "Missing configuration" });
     expect(await caller().createQuote({ email: "example@example.test", specialRequests: "Legacy request", adults: 12 })).toEqual({ success: true, reference: "MI-Q-321" });
     expect(mocks.values.mock.calls[0][0].adults).toBe(12);
+    expect(console.warn).toHaveBeenCalledExactlyOnceWith("[forms] quote notification", { reference: "MI-Q-321", providerAccepted: false });
+  });
+
+  it("returns the saved receipt even if the notification unexpectedly throws", async () => {
+    mocks.notify.mockRejectedValue(new Error("Simulated notification error"));
+    expect(await caller().createQuote({ email: "example@example.test" })).toEqual({ success: true, reference: "MI-Q-321" });
+    expect(mocks.values).toHaveBeenCalledTimes(1);
+    expect(console.warn).toHaveBeenCalledExactlyOnceWith("[forms] quote notification", { reference: "MI-Q-321", providerAccepted: false });
   });
 
   it("does not return a receipt or attempt email when saving fails", async () => {

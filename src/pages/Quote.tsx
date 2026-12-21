@@ -11,14 +11,18 @@ import { Textarea } from "@/components/ui/textarea";
 import { trackQuoteFormSubmit } from "@/lib/tracking";
 import { getRequestedTourSlug, getValidatedTourContext, isTourContextUnavailable } from "@/lib/quote-tour-context";
 import { PUBLIC_DESTINATIONS, getRequestedDestinationSlug, getValidatedDestinationContext } from "@/lib/public-destinations";
-import { QUOTE_ACTIVITIES, QUOTE_SERVICES, buildQuoteRequestInput, selectedOptionLabels, type QuoteAssistance } from "@/lib/quote-request";
+import { QUOTE_ACTIVITIES, QUOTE_SERVICES, buildQuoteRequestInput, getQuoteRequestKind, selectedOptionLabels, type QuoteAssistance } from "@/lib/quote-request";
 import { useSsrData } from "@/providers/ssr-data";
 import QuotePreferences from "@/components/QuotePreferences";
 import QuoteConfirmation from "@/components/QuoteConfirmation";
 
 export default function Quote() {
+  const { search } = useLocation();
+  return <QuoteForm key={search} search={search} />;
+}
+
+function QuoteForm({ search }: { search: string }) {
   const { locale } = useI18n();
-  const location = useLocation();
   const ssrData = useSsrData();
   const isFr = locale === "fr";
   const [receipt, setReceipt] = useState<{ reference?: string } | null>(null);
@@ -30,12 +34,13 @@ export default function Quote() {
   const [dates, setDates] = useState("");
   const [pax, setPax] = useState("");
   const [brief, setBrief] = useState("");
-  const [assistance, setAssistance] = useState<QuoteAssistance>({ requestKind: "specific", helpMeChoose: false, market: "", clientProfile: "", services: [], activities: [] });
+  const [assistance, setAssistance] = useState<QuoteAssistance>(() => ({ requestKind: getQuoteRequestKind(search), helpMeChoose: false, market: "", clientProfile: "", services: [], activities: [] }));
+  const [includeProgrammeExample, setIncludeProgrammeExample] = useState(true);
   const [chosenDestinations, setChosenDestinations] = useState<string[]>([]);
-  const requestedTourSlug = getRequestedTourSlug(location.search);
-  const hasTourParameter = new URLSearchParams(location.search).has("tour");
-  const hasDestinationParameter = new URLSearchParams(location.search).has("destination");
-  const destinationContext = getValidatedDestinationContext(location.search, locale);
+  const requestedTourSlug = getRequestedTourSlug(search);
+  const hasTourParameter = new URLSearchParams(search).has("tour");
+  const hasDestinationParameter = new URLSearchParams(search).has("destination");
+  const destinationContext = getValidatedDestinationContext(search, locale);
   const destinationSlugs = [...new Set([...(destinationContext ? [destinationContext.slug] : []), ...chosenDestinations])];
   const selectedDestinations = PUBLIC_DESTINATIONS.filter((destination) => destinationSlugs.includes(destination.slug));
   const matchingSsrTour = ssrData.routeData.kind === "quote-tour"
@@ -68,7 +73,9 @@ export default function Quote() {
         }
       : null,
   );
-  const needsBrief = assistance.requestKind === "specific" && !tourContext;
+  const isPackageRequest = assistance.requestKind === "package";
+  const includedTour = isPackageRequest && !includeProgrammeExample ? null : tourContext;
+  const needsBrief = !isPackageRequest && !tourContext;
   const isInvalidTourContext = isTourContextUnavailable({
     hasTourParameter,
     requestedSlug: requestedTourSlug,
@@ -78,7 +85,7 @@ export default function Quote() {
     isSsrUnavailable: matchingSsrTour?.state === "unavailable",
   });
   const isInvalidDestinationContext = hasDestinationParameter
-    && !getRequestedDestinationSlug(location.search);
+    && !getRequestedDestinationSlug(search);
   const isTourContextPending = Boolean(requestedTourSlug) && isTourLoading;
 
   const createQuote = trpc.forms.createQuote.useMutation({
@@ -97,7 +104,7 @@ export default function Quote() {
       [isFr ? "Marché" : "Source market", assistance.market],
       [isFr ? "Clients" : "Clients", assistance.clientProfile],
     ] : []),
-    [isFr ? "Programme" : "Programme", tourContext?.title],
+    [isPackageRequest ? (isFr ? "Programme d’inspiration" : "Example programme") : "Programme", includedTour?.title],
     [isFr ? "Destinations" : "Destinations", selectedDestinations.map((d) => isFr ? d.nameFr : d.name).join(", ")],
     [isFr ? "Services" : "Services", selectedOptionLabels(QUOTE_SERVICES, assistance.services, locale).join(", ")],
     [isFr ? "Activités" : "Activities", selectedOptionLabels(QUOTE_ACTIVITIES, assistance.activities, locale).join(", ")],
@@ -173,7 +180,7 @@ export default function Quote() {
                     specialRequests: brief,
                   }, {
                     preferredDestinations: selectedDestinations.length ? selectedDestinations.map((d) => `${isFr ? d.nameFr : d.name} [${d.slug}]`).join(", ") : undefined,
-                    preferredCircuit: tourContext?.preferredCircuit,
+                    preferredCircuit: includedTour?.preferredCircuit,
                   }, assistance));
                 }}>
                   <fieldset disabled={createQuote.isPending} className="min-w-0 space-y-5">
@@ -184,7 +191,7 @@ export default function Quote() {
                   {tourContext && (
                     <div className="rounded-xl border border-[#A91D2D]/20 bg-[#A91D2D]/5 p-4">
                       <Label htmlFor="selected-programme">
-                        {isFr ? "Programme sélectionné" : "Selected programme"}
+                        {isPackageRequest ? (isFr ? "Programme d’inspiration (facultatif)" : "Example programme (optional)") : (isFr ? "Programme sélectionné" : "Selected programme")}
                       </Label>
                       <Input
                         id="selected-programme"
@@ -192,11 +199,16 @@ export default function Quote() {
                         value={tourContext.title}
                         readOnly
                       />
-                      <p className="mt-2 text-xs text-[#6B7280]">
-                        {isFr
-                          ? "Ce programme sera joint à votre demande de devis."
-                          : "This programme will be included with your quote request."}
-                      </p>
+                      {isPackageRequest ? (
+                        <label className="mt-2 flex min-h-11 items-center gap-2 text-sm text-[#4B5563]">
+                          <input type="checkbox" checked={includeProgrammeExample} onChange={(e) => setIncludeProgrammeExample(e.target.checked)} className="h-4 w-4 shrink-0 accent-[#A91D2D]" />
+                          {isFr ? "Joindre ce programme comme exemple" : "Include this programme as an example"}
+                        </label>
+                      ) : (
+                        <p className="mt-2 text-xs text-[#6B7280]">
+                          {isFr ? "Ce programme sera joint à votre demande de devis." : "This programme will be included with your quote request."}
+                        </p>
+                      )}
                     </div>
                   )}
 

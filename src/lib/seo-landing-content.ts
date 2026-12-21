@@ -441,7 +441,7 @@ export const landingPages: Record<LandingPageKey, LandingPageData> = {
         title: "Request a group quote without a finished itinerary",
         intro: "You do not need a final rooming list to start the conversation. Send the approximate dates, number of travellers and the type of experience you want. Mark unknown details as to be confirmed.",
         items: [
-          { title: "Start your agency brief", description: "Share dates or a travel window, estimated group size, available nights and arrival city if known. Add a published program you like, or describe the group's main interests.", path: "/quote" },
+          { title: "Start your agency brief", description: "Share dates or a travel window, estimated group size, available nights and arrival city if known. Add a published program you like, or describe the group's main interests.", path: "/quote?request=package" },
           { title: "Refine the net-rate proposal", description: "Hotel category, rooming basis, guide language, meal plan and budget range help refine the scope. Review the written inclusions, exclusions, optional services and quote validity before comparing offers." },
           { title: "Confirm services before selling final arrangements", description: "Clarify supplier availability, payment schedule, cancellation conditions and any group-leader arrangements in the proposal. Do not assume a free place, reserved rooms or guaranteed departures unless explicitly confirmed." },
           { title: "Prepare the operation", description: "Once arrangements are agreed, finalise flight details, rooming, dietary and mobility requirements and agency contacts. For repeated departures, identify which elements should stay consistent and which vary by date." },

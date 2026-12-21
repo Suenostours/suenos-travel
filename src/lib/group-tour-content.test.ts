@@ -52,6 +52,7 @@ describe("agency group planning content", () => {
       expect(html).toContain(`href="/circuits/${slug}"`);
     }
     expect(html).toContain('href="/quote"');
+    expect(html).toMatch(/href="\/quote\?request=package"[^>]*><h3[^>]*>Start your agency brief/);
     expect(html).toContain('href="/dmc-morocco"');
   });
 

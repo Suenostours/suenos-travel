@@ -71,3 +71,8 @@ export function buildQuoteWhatsAppUrl(reference: string | undefined, locale: "en
     : `Hello Suenos Travel, I have just submitted a request on your website${safeReference ? ` (ref. ${safeReference})` : ""}. Could we discuss it?`;
   return `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
 }
+
+/** Only explicit programme-proposal links change the legacy default. */
+export function getQuoteRequestKind(search: string): QuoteAssistance["requestKind"] {
+  return new URLSearchParams(search).get("request") === "package" ? "package" : "specific";
+}

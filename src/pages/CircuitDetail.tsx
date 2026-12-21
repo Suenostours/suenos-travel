@@ -14,6 +14,7 @@ import { localizedPath } from "@/lib/locale-routes";
 import { localizeTourDuration, localizeTourType } from "@/lib/tour-display";
 import {
   applyReviewedTourDisplayCorrections,
+  REVIEWED_AGADIR_AGENCY_SUMMARY,
   getTourContentDateModified,
 } from "@/lib/reviewed-tour-content";
 
@@ -130,6 +131,9 @@ export default function CircuitDetail() {
   const title = translation.title ?? tour.slug;
   const description = translation.description ?? "";
   const tourSlug = slug ?? tour.slug;
+  const agencySummary = tourSlug === "agadir-south-morocco-discovery"
+    ? REVIEWED_AGADIR_AGENCY_SUMMARY[locale]
+    : null;
   const localizedDuration = localizeTourDuration(tour.duration, locale);
   const localizedType = localizeTourType(tour.type, locale);
   const canonicalPath = location.pathname || localizedPath(`/circuits/${tourSlug}`, locale);
@@ -188,6 +192,20 @@ export default function CircuitDetail() {
                   <h2 className="font-serif text-2xl font-bold text-[#1F2937] mb-4">{isFr ? "Aperçu" : "Overview"}</h2>
                   <p className="text-[#4B5563] leading-relaxed">{description}</p>
                 </div>
+              )}
+
+              {agencySummary && (
+                <section aria-labelledby="agadir-agency-summary" className="rounded-xl border border-gray-100 bg-white p-5">
+                  <h2 id="agadir-agency-summary" className="font-serif text-xl font-bold text-[#1F2937]">{agencySummary.title}</h2>
+                  <dl className="mt-3 space-y-3 text-sm text-[#4B5563]">
+                    {agencySummary.details.map(([label, value]) => (
+                      <div key={label}>
+                        <dt className="font-semibold text-[#1F2937]">{label}</dt>
+                        <dd className="mt-1 leading-relaxed">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
               )}
 
               <Button asChild className="max-w-full whitespace-normal rounded-full bg-[#A91D2D] text-white hover:bg-[#8a1824]">

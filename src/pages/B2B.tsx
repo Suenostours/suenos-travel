@@ -79,7 +79,7 @@ export default function B2B() {
                 <ul className="space-y-3 text-sm text-[#6B7280]">
                   <li className="flex items-center gap-2"><Globe className="h-4 w-4 text-[#A91D2D]" /> {isFr ? "Tarifs nets agences" : "Net agency rates"}</li>
                   <li className="flex items-center gap-2"><Handshake className="h-4 w-4 text-[#A91D2D]" /> {isFr ? "Programmes sur mesure et white-label" : "Tailor-made and white-label programs"}</li>
-                  <li className="flex items-center gap-2"><DollarSign className="h-4 w-4 text-[#A91D2D]" /> {isFr ? "Support devis prioritaire" : "Priority quotation support"}</li>
+                  <li className="flex items-center gap-2"><DollarSign className="h-4 w-4 text-[#A91D2D]" /> {isFr ? "Devis avec prestations incluses et options" : "Quotes with inclusions and options"}</li>
                   <li className="flex items-center gap-2"><Clock className="h-4 w-4 text-[#A91D2D]" /> {isFr ? "Coordination fournisseurs locaux" : "Local supplier coordination"}</li>
                   <li className="flex items-center gap-2"><Headphones className="h-4 w-4 text-[#A91D2D]" /> {isFr ? "Assistance sur place pour groupes" : "On-site assistance for groups"}</li>
                 </ul>
@@ -121,6 +121,15 @@ export default function B2B() {
                   <h2 className="font-serif text-xl font-bold text-[#1F2937] mb-4">
                     {isFr ? "Formulaire de partenariat" : "Partnership Form"}
                   </h2>
+
+                  <p className="text-sm leading-relaxed text-[#4B5563]">
+                    {isFr
+                      ? "Présentez votre agence et votre activité. Vous avez déjà un groupe ou un projet précis ? "
+                      : "Tell us about your agency and the type of travel you sell. Already planning a specific group or trip? "}
+                    <Link to={isFr ? "/fr/quote" : "/quote"} className="font-medium text-[#A91D2D] underline">
+                      {isFr ? "Demandez plutôt un devis pour ce projet." : "Request a quote for that project instead."}
+                    </Link>
+                  </p>
 
                   <div>
                     <Label>{isFr ? "Nom de l'agence" : "Agency Name"} *</Label>

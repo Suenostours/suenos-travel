@@ -411,6 +411,36 @@ describe("incremental SSR", () => {
     expect(french).toContain("Cette idée de programme peut être adaptée au brief de votre agence");
   });
 
+  it.each([
+    ["en", "", "Agadir group programme at a glance", "Seven days from Agadir"],
+    ["fr", "/fr", "Le circuit au départ d’Agadir en bref", "Sept jours au départ d’Agadir"],
+  ] as const)("shows the reviewed Agadir decision summary in initial %s HTML", (locale, prefix, title, duration) => {
+    const slug = "agadir-south-morocco-discovery";
+    const data = syntheticTour(locale);
+    if (!data?.tours) throw new Error("Synthetic Agadir tour is incomplete");
+    data.tours.slug = slug;
+    data.tours.duration = "7 days";
+    const pathname = `${prefix}/circuits/${slug}`;
+    const html = renderApp(pathname, {
+      pathname, locale, routeData: { kind: "tour", slug, locale, state: "found", data },
+    });
+    const summary = html.match(/<section aria-labelledby="agadir-agency-summary"[\s\S]*?<\/section>/)?.[0];
+    expect(summary).toContain(title);
+    expect(summary).toContain(duration);
+    for (const place of ["Taroudant", "Tafraoute", "Taghazout"]) expect(summary).toContain(place);
+    expect(html).toContain(`href="${prefix}/quote?tour=${slug}"`);
+    expect(renderApp("/circuits/imperial-cities-morocco", tourSsrData("en", "found"))).not.toContain("agadir-agency-summary");
+  });
+
+  it("distinguishes a B2B partnership enquiry from a project quote in initial HTML", () => {
+    const pathname = "/b2b";
+    const html = renderApp(pathname, { pathname, locale: "en", routeData: { kind: "none" } });
+    expect(html).toContain("Quotes with inclusions and options");
+    expect(html).not.toContain("Priority quotation support");
+    expect(html).toMatch(/href="\/quote"[^>]*>Request a quote for that project instead/);
+    expect(html).toContain("Partnership Form");
+  });
+
   it("replaces duplicated French Agadir inclusions with itinerary-backed highlights", () => {
     const agadir = syntheticTour("fr");
     if (!agadir?.tours || !agadir.tour_translations) throw new Error("Synthetic French tour is incomplete");

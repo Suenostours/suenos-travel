@@ -40,6 +40,26 @@ const REVIEWED_TOUR_META_DESCRIPTIONS: Readonly<
   },
 };
 
+/** Agency decision summary for the reviewed, published seven-day programme. */
+export const REVIEWED_AGADIR_AGENCY_SUMMARY = {
+  en: {
+    title: "Agadir group programme at a glance",
+    details: [
+      ["Duration and departure", "Seven days from Agadir, as a private programme adaptable to your group."],
+      ["Route highlights", "Agadir, Paradise Valley, Taroudant, Tafraoute and the Anti-Atlas, and Taghazout."],
+      ["To request a quote", "Share your preferred dates, estimated group size and accommodation level. Tell us what you would like to keep or change."],
+    ],
+  },
+  fr: {
+    title: "Le circuit au départ d’Agadir en bref",
+    details: [
+      ["Durée et départ", "Sept jours au départ d’Agadir, en circuit privé adaptable à votre groupe."],
+      ["Étapes et régions", "Agadir, la Vallée du Paradis, Taroudant, Tafraoute et l’Anti-Atlas, puis Taghazout."],
+      ["Pour demander un devis", "Indiquez vos dates, l’effectif estimé et la catégorie d’hébergement souhaitée. Précisez les étapes à garder ou à adapter."],
+    ],
+  },
+} as const;
+
 export const REVIEWED_AGADIR_FRENCH_HIGHLIGHTS = [
   "Plage d’Agadir et ambiance atlantique",
   "Souk El Had et marchés locaux",

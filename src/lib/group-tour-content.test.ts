@@ -56,6 +56,19 @@ describe("agency group planning content", () => {
     expect(html).toContain('href="/dmc-morocco"');
   });
 
+  it("renders one practical Agadir example with distinct full itinerary and proposal links", () => {
+    const html = render();
+    const example = html.match(/<h2[^>]*>Agency planning example: seven days from Agadir<\/h2>[\s\S]*?(?=<h2|$)/)?.[0];
+    expect(example).toContain("not a scheduled departure or a past client trip");
+    expect(example).toContain("Taroudant");
+    expect(example).toContain("Tafraoute");
+    expect(example).toContain("Taghazout");
+    expect(example).toContain("gentler pace");
+    expect(example).toContain('href="/circuits/agadir-south-morocco-discovery"');
+    expect(example).toContain('href="/quote?request=package&amp;tour=agadir-south-morocco-discovery"');
+    expect(html.match(/href="\/circuits\/agadir-south-morocco-discovery"/g)).toHaveLength(1);
+  });
+
   it("keeps every question and answer in the client FAQ schema identical to visible content", () => {
     const html = render();
     const faq = buildLandingSchemas(groupSchemaSource)
@@ -76,6 +89,13 @@ describe("agency group planning content", () => {
     expect(meta.noindex).not.toBe(true);
     const dmc = render("/dmc-morocco");
     expect(dmc).toContain("DMC in Morocco for Travel Agencies and Tour Operators");
+    expect(dmc).toContain("Morocco Incoming is the destination management company (DMC) service of Suenos Travel");
+    expect(dmc).toMatch(/href="\/morocco-group-tours"[^>]*><h3[^>]*>Morocco group tours for travel agencies/);
+    expect(dmc).toMatch(/href="\/quote\?request=package"[^>]*><h3[^>]*>No itinerary yet/);
+    expect(dmc).toMatch(/href="\/quote"[^>]*><h3[^>]*>You already have a programme/);
+    const dmcMeta = getSeoMeta("/dmc-morocco");
+    expect(dmcMeta.title).toBe("DMC in Morocco for Travel Agencies | Licensed Local Partner");
+    expect(dmcMeta.canonical).toBe("https://www.morocco-incoming.com/dmc-morocco");
     expect(dmc).not.toContain("Request a group quote without a finished itinerary");
   });
 });

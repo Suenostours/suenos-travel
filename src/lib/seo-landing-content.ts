@@ -47,7 +47,7 @@ export const landingPages: Record<LandingPageKey, LandingPageData> = {
     metaDescription: "Licensed Morocco DMC for travel agencies and tour operators. Get tailor-made itineraries, net rates, group and MICE operations, and local support.",
     h1: "DMC in Morocco for Travel Agencies and Tour Operators",
     eyebrow: "Local Morocco destination management company",
-    intro: "Morocco Incoming by Suenos Travel is a licensed local DMC in Morocco for foreign travel agencies, tour operators and MICE planners. We build B2B programs with realistic routing, coordinated local suppliers, net agency rates and on-site operational support.",
+    intro: "Morocco Incoming is the destination management company (DMC) service of Suenos Travel for international travel agencies, tour operators and MICE planners. We design itineraries and coordinate accommodation, private transport, licensed guides and on-site support in Morocco. Agencies can request a net-rate proposal for their own brief or start from a published itinerary.",
     whyTitle: "Why foreign travel agencies need a local Morocco DMC",
     whyText: "Morocco is easy to sell, but the operation can become complex: long driving distances, seasonal hotel demand, multilingual guiding, desert logistics, incentive venues and supplier coordination. A local DMC helps your agency protect quality, timing and client expectations from first quote to final departure.",
     providesTitle: "Our DMC services in Morocco",
@@ -91,7 +91,7 @@ export const landingPages: Record<LandingPageKey, LandingPageData> = {
         title: "Start with or without a Morocco itinerary",
         intro: "Agencies contact us at different stages of a project. The quote form has an option for each case, and both lead to a written proposal you can review and adjust before confirming anything.",
         items: [
-          { title: "No itinerary yet", description: "Choose “Recommend a Morocco package” on the quote form. Share your source market, client profile, approximate dates and interests; our team prepares a suggested programme and a quotation for your agency to review.", path: "/quote" },
+          { title: "No itinerary yet", description: "Choose “Recommend a Morocco package” on the quote form. Share your source market, client profile, approximate dates and interests; our team prepares a suggested programme and a quotation for your agency to review.", path: "/quote?request=package" },
           { title: "You already have a programme", description: "Choose “Get a quote for your itinerary” and share your day-by-day plan with the services you need. We quote it and organise the ground services in Morocco. Tick the option for adjustments if you would like suggestions on routing or timing.", path: "/quote" },
           { title: "Starting from a published programme", description: "Open a programme in the circuit catalogue and use its quote button. The selected itinerary is attached to your request, so you only need to describe the changes.", path: "/circuits" },
           { title: "What you need now and what can wait", description: "For a package proposal, a contact name and email are enough to send the request; to quote your own itinerary, add the programme itself. Dates, traveller numbers, hotel level and budget help us quote more precisely, but you can leave them blank or mark them as to be confirmed. Final services and rates are agreed once numbers and dates are confirmed." },
@@ -140,7 +140,7 @@ export const landingPages: Record<LandingPageKey, LandingPageData> = {
         title: "DMC services by travel type",
         intro: "Morocco Incoming adapts each DMC brief according to the client type, operating style, destination mix and level of support required by the agency.",
         items: [
-          { title: "DMC for groups", description: "Group-friendly routing, coach planning, guide coordination, restaurant timing, hotel allocations and on-site assistance for agency groups.", path: "/morocco-group-tours" },
+          { title: "Morocco group tours for travel agencies", description: "Compare published group itineraries and see what to confirm about transport, rooming and the daily schedule before asking for a quote.", path: "/morocco-group-tours" },
           { title: "DMC for MICE", description: "Meetings, incentives, gala dinners, team building, delegate movement, transfers and supplier coordination for corporate groups.", path: "/mice-morocco" },
           { title: "DMC for luxury travel", description: "Premium riads, private guides, VIP transport, curated experiences and slower-paced tailor-made programs for high-value clients.", path: "/morocco-tours-for-travel-agencies" },
           { title: "DMC for Sahara and desert circuits", description: "Realistic desert routing, Ouarzazate and Merzouga logistics, Sahara camps, 4x4 support and adapted pacing for groups or private clients.", path: "/destinations/merzouga" },
@@ -423,8 +423,16 @@ export const landingPages: Record<LandingPageKey, LandingPageData> = {
           { title: "Marrakech & Atlas Mountains", description: "Explore a compact city-and-mountain program. Discuss walking levels, time for independent exploration and optional activities before adapting it for your group.", path: "/circuits/marrakech-atlas-mountains" },
           { title: "Sahara Desert Experience", description: "Follow the published Marrakech-to-Merzouga program through the High Atlas, kasbahs and valleys. Review the driving stages and desert-camp arrangements against the group's pace.", path: "/circuits/sahara-desert-experience" },
           { title: "North Morocco Tour", description: "Compare the Tangier, Tetouan, Chefchaouen and Fes itinerary for a northern cultural program. Match the arrival and departure plans to the route before requesting group rates.", path: "/circuits/north-morocco-tour" },
-          { title: "Agadir & South Morocco Discovery", description: "Consider an Agadir-based departure for Atlantic, cultural and southern Morocco experiences. Request a proposal adapted to your preferred accommodation and group interests.", path: "/circuits/agadir-south-morocco-discovery" },
           { title: "MICE and incentive operations", description: "For a corporate brief, explore our dedicated service page covering meetings, activities, dinners and destination extensions rather than a standard sightseeing circuit.", path: "/mice-morocco" },
+        ],
+      },
+      {
+        title: "Agency planning example: seven days from Agadir",
+        intro: "Use the published Agadir & South Morocco Discovery itinerary for a private group interested in culture and coastal time. This is an adaptable example, not a scheduled departure or a past client trip.",
+        items: [
+          { title: "Read the seven-day Agadir & South Morocco itinerary", description: "Compare the cultural stops around Taroudant and Tafraoute with the coastal time at Taghazout before choosing how much to fit into each day.", path: "/circuits/agadir-south-morocco-discovery" },
+          { title: "One choice to make before quoting", description: "If your guests need a gentler pace, tell us which market visits or guided walks matter most and which stops can become optional. Share the flight window so the final airport transfer can be planned separately from sightseeing." },
+          { title: "Request an adapted proposal using Agadir as an example", description: "Give us the estimated group size, twin and single room needs if known, and preferred hotel level. You can remove the sample programme from your request if you would like a different route.", path: "/quote?request=package&tour=agadir-south-morocco-discovery" },
         ],
       },
       {
